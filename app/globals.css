@@ -1,0 +1,106 @@
+@import "tailwindcss";
+@import "./hero.css";
+
+/* Inside the phone frame the screen scrolls itself instead of the window. */
+@custom-variant framed (&:where([data-framed] *));
+
+/* Tokens: names and values from the Homes.com CSS. */
+@theme {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-black: #000;
+  --color-primary: #ff850f;
+  --color-sorbus: #eb7100;
+  --color-primary-hover: #e66100;
+  --color-secondary: #00488a;
+  --color-sky-blue: #0071eb;
+  --color-green: #427b01;
+  --color-brick-red: #d24708;
+  --color-charcoal: #4c4c4c;
+  --color-boulder: #7c7c7c;
+  --color-alto: #d2d2d2;
+  --color-mercury: #e5e5e5;
+  --color-concrete: #f3f3f3;
+  --color-cultured: #f5f8fa;
+
+  /* The modern system, in Homes.com colors. --primary is the next step, navy marks "check this". */
+  --color-ink: #111315;
+  --color-quiet: #676d73;
+  --color-mist: #f1f2f4;
+  --color-guess: #00488a;
+  --color-guess-bright: #9ccaf8;
+  --color-sky: #cfe1f3;
+
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
+  --font-modern: var(--font-funnel-sans), system-ui, sans-serif;
+  --font-display: var(--font-funnel-display), system-ui, sans-serif;
+  --radius-card: 4px;
+  --radius-button: 6px;
+  --shadow-card: 0 1px 11px rgb(0 0 0 / 0.15);
+}
+
+:root {
+  --ai: linear-gradient(90deg, #ee8506, #f26ce5, #818efe);
+}
+
+@layer base {
+  body {
+    background: var(--color-concrete);
+    color: var(--color-black);
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-secondary); outline-offset: 2px; }
+  h1:focus { outline: none; }
+}
+
+@utility ai-border {
+  border: 1.5px solid transparent;
+  background: linear-gradient(#fff, #fff) padding-box, var(--ai) border-box;
+}
+@utility ai-bar { background: var(--ai); }
+
+/* The gradient sweeps once each time Homes Ai rewrites the message. */
+@keyframes sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+.writing-bar { transform: translateX(100%); animation: sweep 900ms cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* A phrase in flight from the sentence to its chip. */
+.heard-ghost {
+  position: absolute;
+  z-index: 10;
+  white-space: nowrap;
+  font-weight: 400;
+  color: var(--color-secondary);
+  pointer-events: none;
+  opacity: 0;
+}
+@media (min-width: 1024px) {
+  .stage-modern { background: var(--color-sky); }
+}
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+}
+.sheet-up { animation: sheet-up 320ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+.fade-in { animation: fade-in 260ms ease-out; }
+@keyframes part-in {
+  from { background-color: #cfe1f3; opacity: 0.2; }
+}
+.part-in { animation: part-in 900ms ease-out; border-radius: 4px; }
+@keyframes stage-in {
+  from { opacity: 0; transform: translateY(14px); }
+}
+.stage-in { animation: stage-in 380ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .writing-bar { display: none; }
+}

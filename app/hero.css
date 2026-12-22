@@ -1,0 +1,79 @@
+/* The hero scene is drawn on a 1672 by 941 grid. --s is one unit of that grid. */
+.hero-wrap {
+  --s: max(100vw / 1672, 100svh / 941);
+  --bar: 28px;
+  --fs: min(calc(var(--s) * 440), calc((100svh - var(--s) * 425 - 88px) / 0.72));
+}
+.hero-sky { background: linear-gradient(#2563af, #3475c2 16%, #4c8fd7 32%, #73afe7 48%, #b0d2eb 66%); }
+.hero-sky-dusk { background: linear-gradient(#0b1636, #1d2b5c 30%, #4b4b88 50%, #94699b 62%, #dfa3a8 71%); }
+.hero-scene {
+  position: absolute; left: 50%; bottom: 0; width: calc(var(--s) * 1672); height: calc(var(--s) * 941);
+  margin-left: calc(var(--s) * -836);
+}
+.hero-wrap:not([data-ready]) :is([data-l="word"], [data-l="day-ui"]) { opacity: 0; }
+/* The first frame of the opening, so nothing jumps when the script takes over. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-wrap:not([data-ready]) [data-l="trees"] { transform: scale(1.087); }
+  .hero-wrap:not([data-ready]) .hero-house { transform: translateY(calc(var(--s) * 30)) scale(1.035); }
+}
+.hero-word { position: absolute; left: 50%; top: calc(var(--s) * 507); will-change: transform; }
+.hero-letters { font-family: var(--font-display); font-weight: 600; font-size: var(--fs); letter-spacing: -0.055em; }
+/* The headline follows the word: letters first, then the search field. */
+.flow-word { display: inline-block; overflow: hidden; vertical-align: top; white-space: nowrap; padding: 0.08em 0.04em 0.18em; margin: -0.08em -0.04em -0.18em; }
+.flow-word > span { display: inline-block; transform: translateY(125%); transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1) calc(950ms + var(--i) * 20ms); }
+[data-go] .flow-word > span { transform: none; }
+.hero-field { opacity: 0; transform: translateY(24px); transition: opacity 500ms 1500ms, transform 900ms cubic-bezier(0.16, 1, 0.3, 1) 1500ms; }
+[data-go] .hero-field { opacity: 1; transform: none; }
+.hero-trees { position: absolute; inset: 0; }
+.hero-house {
+  position: absolute; left: calc(var(--s) * 146); top: calc(var(--s) * 345); width: calc(var(--s) * 1380); height: calc(var(--s) * 460);
+  transform-origin: 50% 100%; will-change: transform;
+}
+.hero-shadow { position: absolute; left: -2%; right: -2%; bottom: -3.2%; height: 7%; background: radial-gradient(50% 50% at 50% 50%, rgb(52 34 20 / 0.55), transparent); }
+.hero-ground { display: none; }
+
+.hero-ui { position: absolute; inset: auto 0 0 0; z-index: 10; display: grid; grid-template-columns: minmax(0, 1fr); padding: 0 40px calc(var(--bar) + 18px); }
+.hero-panel { grid-area: 1 / 1; display: flex; align-items: center; justify-content: space-between; gap: 32px; width: 100%; max-width: 1360px; margin-inline: auto; }
+.hero-panel-dusk { opacity: 0; transform: translateY(12px); transition: opacity 500ms, transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.hero-panel-dusk[data-on] { opacity: 1; transform: none; }
+
+.hero-answer { position: absolute; width: 0; }
+.hero-line { position: absolute; left: 0; bottom: 0; top: 0; width: 1.5px; background: rgb(255 255 255 / 0.85); transform: scaleY(0); transform-origin: bottom; transition: transform 700ms cubic-bezier(0.6, 0, 0.1, 1); }
+.hero-dot { position: absolute; left: -5px; bottom: -6px; width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 6px rgb(255 255 255 / 0.25); transform: scale(0); transition: transform 300ms ease-out; }
+.hero-answer .hero-answer-text { position: absolute; left: 16px; top: -2px; width: max-content; opacity: 0; transform: translateY(8px); transition: opacity 400ms 380ms, transform 600ms 380ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.hero-answer[data-on] .hero-line, .hero-answer[data-on] .hero-dot { transform: none; }
+.hero-answer[data-on] .hero-answer-text { opacity: 1; transform: none; }
+.hero-answer-row { opacity: 0; transform: translateY(10px); transition: opacity 400ms, transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.hero-answer-row[data-on] { opacity: 1; transform: none; }
+
+@media (max-width: 899px) {
+  .hero-wrap { --bar: 26px; --floor: 208px;
+    --s: max(100vw / 760, min(100vw / 640, (100svh - var(--floor) - 260px) / 596)); --fs: 31.5vw; }
+  .hero-scene { left: 0; bottom: var(--floor); margin-left: calc(50vw - var(--s) * 960); }
+  .hero-word { left: calc(var(--s) * 960); top: calc(var(--s) * 466); }
+  /* Slide the planting over so a palm is in frame. */
+  .hero-trees { transform: translateX(calc(var(--s) * -310)); }
+  /* The terrace carries on below the picture, so the text has a floor to stand on. */
+  .hero-ground {
+    --c: color-mix(in srgb, #302e47 calc(var(--d, 0) * 100%), #dac4ab);
+    display: block; position: absolute; z-index: 2; inset: auto 0 0 0; height: calc(var(--floor) + 2px); background: var(--c);
+  }
+  .hero-ground::before { content: ""; position: absolute; inset: calc(var(--s) * -70) 0 100% 0; background: linear-gradient(transparent, var(--c)); }
+  .hero-ui { padding: 0 20px calc(var(--bar) + 20px); }
+  .hero-panel { flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 16px; }
+}
+/* Short phones: each answer takes one line, so none of them reaches the house. */
+@media (max-width: 899px) and (max-height: 740px) {
+  .hero-answer-row .hero-answer-text { display: flex; align-items: baseline; gap: 10px; }
+  .hero-answer-row .hero-answer-text p { margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-answer *, .hero-answer-row, .hero-panel-dusk { transition: none; }
+  .flow-word > span, .hero-field { transition: none; transform: none; opacity: 1; }
+}
+
+/* Lines that rise out of a mask when they come into view. */
+.rise { display: block; overflow: hidden; padding-block: 0.06em 0.14em; margin-block: -0.06em -0.14em; }
+.rise > * { display: block; transform: translateY(112%); transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i, 0) * 90ms); }
+[data-in] .rise > * { transform: none; }
+@media (prefers-reduced-motion: reduce) { .rise > * { transform: none; transition: none; } }
